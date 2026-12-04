@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purple Forge — хаб проектов Purple Star Corp</title>
+<style>
+:root{
+  --bg:#0a0612; --bg2:#0e0919; --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.09); --border2:rgba(255,255,255,.16);
+  --text:#efeaff; --muted:#9d92c4; --accent:#8b5cf6; --accent2:#22d3ee; --accent3:#e879f9;
+  --grad:linear-gradient(120deg,#8b5cf6,#22d3ee);
+  --grad2:linear-gradient(120deg,#a78bfa,#e879f9);
+  --danger:#f87171; --ok:#34d399;
+  --r:16px; --r-sm:10px;
+  --sp:8px; --sp2:16px; --sp3:24px; --sp4:40px;
+  --w:1180px;
+  --shadow:0 8px 40px rgba(0,0,0,.45);
+}
+[data-theme="light"]{
+  --bg:#f6f4fb; --bg2:#efecf8; --surface:rgba(255,255,255,.75); --surface2:#ffffff;
+  --border:rgba(30,20,60,.1); --border2:rgba(30,20,60,.2);
+  --text:#1d1435; --muted:#6c6390;
+  --shadow:0 8px 30px rgba(80,50,150,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text); min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.6; overflow-x:hidden;
+  transition:background .4s,color .4s;
+}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(900px 500px at 15% -10%,rgba(139,92,246,.22),transparent 60%),
+    radial-gradient(800px 500px at 90% 0%,rgba(34,211,238,.14),transparent 60%),
+    radial-gradient(700px 600px at 50% 110%,rgba(232,121,249,.12),transparent 60%),
+    var(--bg);
+}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font:inherit;color:var(--text)}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+::selection{background:rgba(139,92,246,.4)}
+
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--sp2)}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  border-bottom:1px solid var(--border);
+}
+.hbar{display:flex;align-items:center;gap:var(--sp2);height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.3px;flex-shrink:0}
+.logo:hover{text-decoration:none}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--grad);box-shadow:0 0 18px rgba(139,92,246,.55);
+  color:#fff;font-size:17px;transform:rotate(-8deg);
+}
+.logo b{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;margin-left:8px}
+nav a{
+  color:var(--muted);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;
+}
+nav a:hover{color:var(--text);background:var(--surface);text-decoration:none}
+nav a.on{color:var(--text);background:var(--surface2)}
+.searchbox{
+  flex:1;display:flex;align-items:center;gap:8px;max-width:420px;margin-left:auto;
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:8px 16px;
+  transition:border .2s;
+}
+.searchbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,92,246,.18)}
+.searchbox input{background:none;border:none;outline:none;width:100%;font-size:14px}
+.searchbox svg{opacity:.6;flex-shrink:0}
+.hbtns{display:flex;gap:10px;align-items:center}
+.icobtn{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--border);color:var(--muted);transition:.2s;
+}
+.icobtn:hover{color:var(--text);border-color:var(--border2);transform:translateY(-1px)}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;
+  padding:10px 20px;border-radius:12px;transition:.2s;border:1px solid transparent;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:0 4px 20px rgba(139,92,246,.4)}
+.btn-grad:hover{box-shadow:0 6px 28px rgba(139,92,246,.6)}
+.btn-ghost{background:var(--surface);border-color:var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--border2);background:var(--surface2)}
+.btn-danger{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.35);color:var(--danger)}
+.btn-sm{padding:6px 14px;font-size:13px;border-radius:10px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:72px 0 56px;text-align:center}
+.hero h1{
+  font-size:clamp(34px,6vw,60px);font-weight:900;line-height:1.12;letter-spacing:-1px;
+  margin-bottom:18px;
+}
+.hero h1 .g{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:clamp(15px,2vw,19px);max-width:620px;margin:0 auto 30px}
+.hero .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.stat{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:16px 30px;min-width:150px;backdrop-filter:blur(8px);
+}
+.stat b{display:block;font-size:26px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:13px}
+
+/* ---------- Sections & cards ---------- */
+section{padding:34px 0}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px}
+.shead h2{font-size:clamp(20px,3vw,27px);font-weight:800;letter-spacing:-.4px}
+.shead a{font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;
+  backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,box-shadow .25s;
+  animation:pop .4s both;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:var(--r);opacity:0;transition:opacity .25s;
+  background:radial-gradient(420px 180px at var(--mx,50%) 0%,rgba(139,92,246,.16),transparent 70%);
+  pointer-events:none;
+}
+.card:hover{transform:translateY(-4px);border-color:var(--border2);box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card .top{display:flex;gap:14px;align-items:center}
+.pico{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(34,211,238,.18));
+  border:1px solid var(--border);
+}
+.card h3{font-size:17px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+.card h3 a{color:var(--text)}
+.card .meta{color:var(--muted);font-size:12.5px}
+.card .desc{color:var(--muted);font-size:14px;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{
+  font-size:12px;font-weight:600;color:var(--accent2);background:rgba(34,211,238,.09);
+  border:1px solid rgba(34,211,238,.2);padding:3px 10px;border-radius:999px;
+}
+.card .foot{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);padding-top:12px}
+.foot .mv{display:flex;align-items:center;gap:5px}
+.cat-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.cat-programs{color:#c4b5fd;background:rgba(139,92,246,.12)}
+.cat-games{color:#6ee7b7;background:rgba(52,211,153,.1)}
+.cat-other{color:#f0abfc;background:rgba(232,121,249,.1)}
+
+/* ---------- Catalog ---------- */
+.filters{display:flex;flex-direction:column;gap:14px;margin-bottom:24px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{
+  padding:8px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);
+  background:var(--surface);border:1px solid var(--border);transition:.2s;
+}
+.pill:hover{color:var(--text);border-color:var(--border2)}
+.pill.on{color:#fff;background:var(--grad);border-color:transparent;box-shadow:0 3px 16px rgba(139,92,246,.4)}
+.rowline{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+select,input[type=text],input[type=password],input[type=url],textarea{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:10px 14px;outline:none;transition:border .2s;font-size:14px;
+}
+select:focus,input:focus,textarea:focus{border-color:var(--accent)}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+.empty{
+  text-align:center;padding:70px 20px;color:var(--muted);
+  border:1px dashed var(--border2);border-radius:var(--r);
+}
+.empty .big{font-size:44px;margin-bottom:12px}
+
+/* ---------- Project page ---------- */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:20px}
+.phead{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;margin-bottom:26px}
+.phead .pico{width:76px;height:76px;font-size:38px;border-radius:20px}
+.phead h1{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-.5px;line-height:1.15}
+.phead .meta{color:var(--muted);font-size:14px;margin-top:6px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.pactions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.panel{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:24px;backdrop-filter:blur(10px);
+}
+.panel+.panel{margin-top:18px}
+.panel h2{font-size:18px;font-weight:800;margin-bottom:14px;letter-spacing:-.2px}
+.prose{font-size:15px}
+.prose h1,.prose h2,.prose h3{margin:18px 0 8px;font-weight:800}
+.prose p{margin:8px 0}
+.prose ul{margin:8px 0 8px 22px}
+.prose code{background:var(--surface2);border:1px solid var(--border);padding:1px 7px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--accent3)}
+.prose strong{font-weight:800}
+.shot{width:100%;border-radius:var(--r);border:1px solid var(--border);display:block}
+table.chlog{width:100%;border-collapse:collapse;font-size:14px}
+table.chlog td,table.chlog th{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left}
+table.chlog th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border)}
+/* comments */
+.cmt{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.cmt:last-child{border-bottom:none}
+.cmt .ava{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0}
+.cmt .who{font-weight:700;font-size:13.5px}
+.cmt .when{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+.cmt .body{font-size:14px;color:var(--text);margin-top:2px;word-break:break-word}
+.cform{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.cform input,.cform textarea{flex:1;min-width:140px}
+textarea{resize:vertical;min-height:80px}
+
+/* ---------- Profile / admin ---------- */
+.pfhead{display:flex;gap:20px;align-items:center;margin-bottom:28px;flex-wrap:wrap}
+.ava-lg{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900;color:#fff;background:var(--grad);box-shadow:0 0 30px rgba(139,92,246,.5)}
+.pfhead h1{font-size:clamp(22px,3.5vw,32px);font-weight:900}
+.pfhead .muted{color:var(--muted)}
+table.admin{width:100%;border-collapse:collapse;font-size:14px}
+table.admin td,table.admin th{padding:12px;border-bottom:1px solid var(--border);text-align:left}
+table.admin th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- Modal / toasts ---------- */
+.modal-back{
+  position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:20px;
+  background:rgba(5,2,12,.7);backdrop-filter:blur(6px);animation:fade .25s;
+}
+.modal-back.open{display:grid}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{
+  width:min(680px,100%);max-height:88vh;overflow:auto;background:var(--bg2);
+  border:1px solid var(--border2);border-radius:20px;padding:28px;box-shadow:var(--shadow);
+  animation:pop .3s both;
+}
+.modal h2{font-size:22px;font-weight:800;margin-bottom:20px}
+.frow{margin-bottom:16px}
+.frow2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frow input,.frow textarea,.frow select{width:100%}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
+#toasts{position:fixed;bottom:22px;right:22px;z-index:200;display:flex;flex-direction:column;gap:10px}
+.toast{
+  background:var(--bg2);border:1px solid var(--border2);border-left:3px solid var(--accent);
+  border-radius:12px;padding:12px 18px;font-size:14px;font-weight:600;box-shadow:var(--shadow);
+  animation:slide .3s both;max-width:320px;
+}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+
+footer{border-top:1px solid var(--border);margin-top:60px;padding:34px 0;color:var(--muted);font-size:13.5px}
+.fbar{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fbar .logo{font-size:15px}
+.fbar .logo .mark{width:26px;height:26px;font-size:13px}
+
+/* ---------- Маскот Астра ---------- */
+#mascot{position:fixed;right:18px;bottom:14px;z-index:90;pointer-events:none;display:flex;align-items:flex-end;gap:12px}
+#mascot .ms-col{position:relative;width:126px;pointer-events:auto;animation:msFloat 4s ease-in-out infinite;filter:drop-shadow(0 10px 26px rgba(139,92,246,.35))}
+#mascot .ms-col:nth-of-type(4){animation-delay:2s;filter:drop-shadow(0 10px 26px rgba(34,211,238,.3))}
+@keyframes msFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.ms-svg{cursor:pointer;display:block;transition:transform .18s}
+.ms-svg:hover{transform:scale(1.06)}
+.ms-bubble{
+  position:absolute;right:72px;bottom:188px;max-width:250px;min-width:130px;
+  padding:11px 15px;border-radius:14px;border:1px solid var(--border2);
+  font-size:13.5px;font-weight:600;color:var(--text);line-height:1.45;
+  opacity:0;transform:translateY(8px) scale(.96);transition:.3s;pointer-events:none;
+}
+.ms-bubble.show{opacity:1;transform:none}
+.ms-bubble::after{
+  content:"";position:absolute;right:-9px;bottom:14px;
+  border:9px solid transparent;border-left-color:rgba(22,14,42,.95);
+}
+[data-theme="light"] .ms-bubble{background:#fff}
+[data-theme="light"] .ms-bubble::after{border-left-color:#fff}
+#mascot .ms-eyes{transform-box:fill-box;transform-origin:center;animation:msBlink 4.6s infinite}
+@keyframes msBlink{0%,91.5%,96.5%,100%{transform:scaleY(1)}94%{transform:scaleY(.06)}}
+#mascot .ms-arm{transform-box:fill-box;transform-origin:23% 98%}
+#mascot .ms-arm.wave{animation:msWave 1.1s ease-in-out 2}
+#mascot .ms-arm-o{transform-box:fill-box;transform-origin:23% 98%}
+#mascot .ms-arm-o.wave{animation:msWave 1.1s ease-in-out 2}
+.who-a{color:#a78bfa;font-weight:800}
+.who-o{color:#22d3ee;font-weight:800}
+.ms-art{position:absolute;right:4px;bottom:272px;width:180px;background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:7px;box-shadow:0 12px 30px rgba(0,0,0,.35);display:none;pointer-events:none;z-index:2}
+.ms-art.show{display:block;animation:msPop .35s ease-out}
+.ms-art-cap{font-size:11.5px;font-weight:700;color:var(--text);margin-top:6px}
+.ms-art-cap b{color:#a78bfa}
+@keyframes msPop{0%{transform:translateY(8px) scale(.94);opacity:0}100%{transform:none;opacity:1}}
+#mascot .ms-holo{transform-box:fill-box;transform-origin:center;animation:msHolo 3.4s ease-in-out infinite}
+@keyframes msHolo{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#mascot .ms-eyes-happy,#mascot .ms-mouth-happy{display:none}
+.ms-svg.happy .ms-eyes{display:none}
+.ms-svg.happy .ms-eyes-happy{display:block}
+.ms-svg.happy .ms-mouth{display:none}
+.ms-svg.happy .ms-mouth-happy{display:block}
+@keyframes msWave{0%,100%{transform:rotate(0)}30%{transform:rotate(-20deg)}65%{transform:rotate(9deg)}}
+#msHide{position:absolute;right:-4px;top:-4px;width:24px;height:24px;border-radius:50%;
+  background:var(--surface2);border:1px solid var(--border2);color:var(--muted);font-size:11px;line-height:1;
+  opacity:.4;transition:opacity .2s}
+#msHide:hover{color:var(--text);opacity:1}
+#mascot .ms-show{display:none;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;
+  background:var(--grad);color:#fff;font-weight:700;font-size:13px;box-shadow:0 4px 18px rgba(139,92,246,.4);
+  pointer-events:auto;cursor:pointer}
+#mascot.hidden .ms-show:hover{transform:translateY(-1px)}
+#mascot.hidden .ms-col{display:none}
+#mascot.hidden .ms-bubble{display:none}
+#mascot.hidden .ms-show{display:inline-flex}
+@media (max-width:640px){#mascot{transform:scale(.62);transform-origin:bottom right;right:4px;bottom:4px}}
+@media print{#mascot{display:none!important}}
+
+@media (max-width:760px){
+  nav{display:none}
+  .searchbox{max-width:none}
+  .frow2{grid-template-columns:1fr}
+  .pactions{margin-left:0;width:100%}
+}
+@media print{
+  header,#stars,.hbtns,.pactions,.cform,footer .btn,.filters{display:none!important}
+  body{background:#fff;color:#111}
+  body::before{display:none}
+  .panel,.card{border-color:#ccc;background:#fff;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header>
+  <div class="wrap hbar">
+    <a class="logo" href="#/"><span class="mark">✦</span>Purple&nbsp;<b>Forge</b></a>
+    <nav>
+      <a href="#/" data-nav="/">Обзор</a>
+      <a href="#/catalog?cat=all" data-nav="/catalog">Каталог</a>
+      <a href="#/profile" data-nav="/profile">Профиль</a>
+    </nav>
+    <form class="searchbox" id="searchForm" role="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="text" placeholder="Поиск по проектам…" aria-label="Поиск">
+    </form>
+    <div class="hbtns">
+      <button class="icobtn" id="themeBtn" title="Сменить тему" aria-label="Сменить тему">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-grad" href="#/new">+ Проект</a>
+      <a class="icobtn" href="#/admin" title="Админ-панель" aria-label="Админ-панель" style="text-decoration:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<footer>
+  <div class="wrap fbar">
+    <a class="logo" href="#/"><span class="mark">✦</span>Purple&nbsp;<b>Forge</b></a>
+    <span>Хаб программ и игр · Purple Star Corp · данные хранятся локально в вашем браузере</span>
+  </div>
+</footer>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h2 id="mTitle">Новый проект</h2>
+    <div class="frow"><label for="fTitle">Название *</label><input id="fTitle" type="text" maxlength="80" placeholder="Например: Purple Star OS"></div>
+    <div class="frow2">
+      <div class="frow"><label for="fCat">Категория *</label>
+        <select id="fCat">
+          <option value="programs">Программы</option>
+          <option value="games">Игры</option>
+          <option value="other">Прочее</option>
+        </select>
+      </div>
+      <div class="frow"><label for="fIcon">Иконка (эмодзи или буква)</label><input id="fIcon" type="text" maxlength="4" placeholder="🚀"></div>
+    </div>
+    <div class="frow"><label for="fTags">Теги (через запятую)</label><input id="fTags" type="text" placeholder="утилита, 2d, рпг"></div>
+    <div class="frow"><label for="fShort">Краткое описание (для карточки) *</label><textarea id="fShort" rows="2" maxlength="300" placeholder="Одно-два предложения о проекте"></textarea></div>
+    <div class="frow"><label for="fFull">Полное описание (поддерживается разметка: **жирный**, *курсив*, # заголовок, - список, `код`)</label><textarea id="fFull" rows="6" placeholder="Подробное описание проекта…"></textarea></div>
+    <div class="frow2">
+      <div class="frow"><label for="fVersion">Версия</label><input id="fVersion" type="text" maxlength="20" placeholder="1.0.0"></div>
+      <div class="frow"><label for="fDl">Ссылка на скачивание</label><input id="fDl" type="url" placeholder="https://…"></div>
+    </div>
+    <div class="frow"><label for="fShot">Ссылка на скриншот</label><input id="fShot" type="url" placeholder="https://…/screen.png"></div>
+    <div class="mfoot">
+      <button class="btn btn-ghost" id="mCancel">Отмена</button>
+      <button class="btn btn-grad" id="mSave">Сохранить проект</button>
+    </div>
+  </div>
+</div>
+
+<div id="mascot" aria-live="polite">
+  <div class="ms-art" id="msArt"></div>
+  <div class="ms-bubble" id="msBubble">✦</div>
+  <div class="ms-col">
+    <svg id="msCharA" class="ms-svg" viewBox="0 0 220 360" width="120" height="196" role="img" aria-label="Астра — ассистентка генерального директора Purple Star Corp">
+      <defs>
+        <linearGradient id="msHair" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#b7a3ff"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/>
+        </linearGradient>
+        <linearGradient id="msTail" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d8ccff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/>
+        </linearGradient>
+        <radialGradient id="msIris" cx=".5" cy=".38" r=".75">
+          <stop offset="0" stop-color="#9ff1ff"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#312e81"/>
+        </radialGradient>
+        <radialGradient id="msSkin" cx=".42" cy=".32" r=".95">
+          <stop offset="0" stop-color="#fff3ea"/><stop offset=".7" stop-color="#ffe1cf"/><stop offset="1" stop-color="#ffcbb2"/>
+        </radialGradient>
+        <linearGradient id="msBlazer" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3b2a6b"/><stop offset="1" stop-color="#1c0f38"/>
+        </linearGradient>
+        <radialGradient id="msGlow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#8b5cf6" stop-opacity=".5"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="110" cy="205" rx="92" ry="118" fill="url(#msGlow)" opacity=".35"/>
+      <ellipse cx="110" cy="332" rx="50" ry="7" fill="rgba(0,0,0,.28)"/>
+      <g class="ms-holo">
+        <path d="M165 58 C159 51 155 45 159 41 C162 38.5 165 41 165 43 C165 41 168 38.5 171 41 C175 45 171 51 165 58 Z" fill="#ff6b9d" opacity=".95"/>
+        <path d="M184 78 C180.5 74 178 70.5 180.5 68 C182.4 66.4 184 68.4 184 69.6 C184 68.4 185.6 66.4 187.5 68 C190 70.5 187.5 74 184 78 Z" fill="#ff6b9d" opacity=".8"/>
+      </g>
+      <path d="M110 54 C56 54 38 100 42 156 C44 208 36 258 26 298 C58 310 86 314 110 314 C134 314 162 310 194 298 C184 258 176 208 178 156 C182 100 164 54 110 54 Z" fill="url(#msHair)"/>
+      <path d="M48 150 C42 194 40 244 44 288" stroke="#e9e0ff" stroke-width="3" opacity=".4" fill="none" stroke-linecap="round"/>
+      <path d="M172 150 C178 194 180 244 176 288" stroke="#e9e0ff" stroke-width="3" opacity=".4" fill="none" stroke-linecap="round"/>
+      <path d="M104 52 C100 38 112 30 120 35 C110 38 108 45 110 52 Z" fill="url(#msHair)"/>
+      <path d="M188 96 l3.2 6.6 7.2 1 -5.2 5.1 1.2 7.2 -6.4 -3.4 -6.4 3.4 1.2 -7.2 -5.2 -5.1 7.2 -1 Z" fill="#22d3ee" opacity=".9"/>
+      <ellipse cx="110" cy="104" rx="55" ry="50" fill="url(#msSkin)" stroke="#2a1650" stroke-width="2.5"/>
+      <path d="M55 110 C55 62 80 44 110 44 C140 44 165 62 165 110 C156 92 148 86 140 98 C136 72 126 70 122 86 C118 70 106 70 102 88 C96 74 88 76 84 98 C76 88 62 96 55 110 Z" fill="url(#msHair)" stroke="#2a1650" stroke-width="2"/>
+      <path d="M58 100 C54 140 58 190 68 232 L82 226 C76 192 76 144 80 106 Z" fill="url(#msTail)"/>
+      <path d="M162 100 C166 140 162 190 152 232 L138 226 C144 192 144 144 140 106 Z" fill="url(#msTail)"/>
+      <path d="M70 62 Q110 46 152 56" stroke="#fff" stroke-width="4" opacity=".35" fill="none" stroke-linecap="round"/>
+      <path d="M132 52 l3.8 7.8 8.6 1.3 -6.2 6 1.4 8.5 -7.6 -4 -7.6 4 1.4 -8.5 -6.2 -6 8.6 -1.3 Z" fill="#22d3ee" stroke="#fff" stroke-width="1.2"/>
+      <path d="M146 72 l2 4.2 4.7 .7 -3.4 3.3 .8 4.6 -4.1 -2.2 -4.1 2.2 .8 -4.6 -3.4 -3.3 4.7 -.7 Z" fill="#a78bfa" stroke="#fff" stroke-width="1"/>
+      <g class="ms-eyes">
+        <ellipse cx="87" cy="116" rx="13.5" ry="16.5" fill="#fff" stroke="#1d1140" stroke-width="2"/>
+        <circle cx="88" cy="118" r="9.5" fill="url(#msIris)"/>
+        <circle cx="88" cy="119" r="4.2" fill="#1d1140"/>
+        <circle cx="83.5" cy="112" r="3.6" fill="#fff"/>
+        <circle cx="93" cy="126" r="1.8" fill="#9ff1ff"/>
+        <ellipse cx="133" cy="116" rx="13.5" ry="16.5" fill="#fff" stroke="#1d1140" stroke-width="2"/>
+        <circle cx="132" cy="118" r="9.5" fill="url(#msIris)"/>
+        <circle cx="132" cy="119" r="4.2" fill="#1d1140"/>
+        <circle cx="127.5" cy="112" r="3.6" fill="#fff"/>
+        <circle cx="137" cy="126" r="1.8" fill="#9ff1ff"/>
+        <path d="M74 104 C78 96 96 95 100 103" stroke="#1d1140" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <path d="M120 103 C124 95 142 96 146 104" stroke="#1d1140" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <path d="M75 131 l-3 3" stroke="#1d1140" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M145 131 l3 3" stroke="#1d1140" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g class="ms-eyes-happy">
+        <path d="M74 114 q13 -14 27 0" stroke="#1d1140" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+        <path d="M119 114 q13 -14 27 0" stroke="#1d1140" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+      </g>
+      <g stroke="#67e8f9" stroke-width="1.6" fill="rgba(103,232,249,.07)" opacity=".95">
+        <rect x="72" y="100" width="29" height="32" rx="10"/>
+        <rect x="119" y="100" width="29" height="32" rx="10"/>
+        <path d="M101 114 h18" fill="none"/>
+        <path d="M72 110 l-12 -2" fill="none"/>
+        <path d="M148 110 l12 -2" fill="none"/>
+      </g>
+      <ellipse cx="72" cy="138" rx="10" ry="5.5" fill="#ff9eb5" opacity=".55"/>
+      <ellipse cx="148" cy="138" rx="10" ry="5.5" fill="#ff9eb5" opacity=".55"/>
+      <path class="ms-mouth" d="M102 146 q8 7 16 0" stroke="#c25581" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path class="ms-mouth-happy" d="M100 143 q10 12 20 0 q-10 5 -20 0 Z" fill="#b24567"/>
+      <rect x="103" y="152" width="14" height="10" fill="#ffd9c4"/>
+      <path d="M96 158 L110 172 L124 158 L127 176 L93 176 Z" fill="#f4f1ff"/>
+      <path d="M78 158 C64 168 60 190 60 246 L160 246 C160 190 156 168 142 158 C134 172 86 172 78 158 Z" fill="url(#msBlazer)" stroke="#2a1650" stroke-width="2"/>
+      <circle cx="110" cy="172" r="3.4" fill="#8b5cf6"/>
+      <path d="M110 170 l-9 6 3 4 8 -6 Z" fill="#a78bfa"/>
+      <path d="M110 170 l9 6 -3 4 -8 -6 Z" fill="#a78bfa"/>
+      <rect x="95" y="190" width="26" height="18" rx="4" fill="#f4f1ff" stroke="#c4b5fd"/>
+      <rect x="98" y="193" width="8" height="8" rx="2" fill="url(#msHair)"/>
+      <path d="M109 195 h8 M109 199 h8 M109 203 h5" stroke="#6c6390" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M74 164 C66 178 62 198 60 226 L72 230 C74 206 78 184 84 170 Z" fill="url(#msBlazer)"/>
+      <circle cx="66" cy="234" r="6.5" fill="url(#msSkin)"/>
+      <g transform="rotate(-8 58 240)">
+        <rect x="44" y="222" width="28" height="34" rx="5" fill="#0e0a1c" stroke="#22d3ee" stroke-width="1.5"/>
+        <path d="M49 229 h10 M49 235 h15 M49 241 h8 M49 247 h13" stroke="#22d3ee" stroke-width="1.4" opacity=".85" stroke-linecap="round"/>
+      </g>
+      <path d="M64 246 L156 246 L166 274 L54 274 Z" fill="#241244" stroke="#2a1650" stroke-width="1.5"/>
+      <rect x="88" y="272" width="11" height="48" rx="5" fill="#1a0f33"/>
+      <rect x="121" y="272" width="11" height="48" rx="5" fill="#1a0f33"/>
+      <path d="M82 318 q10 -2 18 0 l2 6 q-13 3 -22 0 Z" fill="#7c3aed"/>
+      <path d="M115 318 q10 -2 18 0 l2 6 q-13 3 -22 0 Z" fill="#7c3aed"/>
+      <rect x="99" y="322" width="2.4" height="6" fill="#4c1d95"/>
+      <rect x="132" y="322" width="2.4" height="6" fill="#4c1d95"/>
+      <g class="ms-arm">
+        <path d="M138 160 C152 146 158 124 160 102 L146 96 C142 116 136 136 128 150 Z" fill="url(#msBlazer)"/>
+        <circle cx="153" cy="100" r="7" fill="url(#msSkin)"/>
+        <g stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity=".85">
+          <path d="M161 90 l5 -7"/><path d="M169 99 l8 -2"/><path d="M163 82 l2 -7"/>
+        </g>
+      </g>
+    </svg>
+    <div class="ms-col">
+      <svg id="msCharO" class="ms-svg" viewBox="0 0 220 360" width="120" height="196" role="img" aria-label="Орион — QA-инженер и близнец Астры">
+        <defs>
+          <linearGradient id="oHair" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5a48c0"/><stop offset=".55" stop-color="#31208a"/><stop offset="1" stop-color="#1b0d4a"/>
+          </linearGradient>
+          <radialGradient id="oIris" cx=".5" cy=".38" r=".75">
+            <stop offset="0" stop-color="#c8f8ff"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#0c4a6e"/>
+          </radialGradient>
+          <linearGradient id="oBlazer" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2b528c"/><stop offset="1" stop-color="#0f2244"/>
+          </linearGradient>
+          <radialGradient id="oGlow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#22d3ee" stop-opacity=".4"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="110" cy="205" rx="90" ry="116" fill="url(#oGlow)" opacity=".3"/>
+        <ellipse cx="110" cy="332" rx="50" ry="7" fill="rgba(0,0,0,.28)"/>
+        <g class="ms-holo">
+          <path d="M164 60 C158 53 154 47 158 43 C161 40.5 164 43 164 45 C164 43 167 40.5 170 43 C174 47 170 53 164 60 Z" fill="#ff6b9d" opacity=".9"/>
+          <path d="M190 44 l3.2 6.6 7.2 1 -5.2 5.1 1.2 7.2 -6.4 -3.4 -6.4 3.4 1.2 -7.2 -5.2 -5.1 7.2 -1 Z" fill="#22d3ee" opacity=".9"/>
+        </g>
+        <path d="M110 50 C68 50 50 82 50 118 C50 126 46 132 42 140 C70 150 92 152 110 152 C128 152 150 150 178 140 C174 132 170 126 170 118 C170 82 152 50 110 50 Z" fill="url(#oHair)" stroke="#0d1830" stroke-width="2"/>
+        <path d="M82 68 L90 36 L100 60 L112 26 L122 60 L134 38 L144 66 L150 54 L148 78 C128 60 98 56 82 68 Z" fill="url(#oHair)"/>
+        <path d="M58 96 C54 108 52 122 54 134" stroke="#9ff1ff" stroke-width="2.4" opacity=".4" fill="none" stroke-linecap="round"/>
+        <path d="M162 96 C166 108 168 122 166 134" stroke="#9ff1ff" stroke-width="2.4" opacity=".4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="110" cy="104" rx="55" ry="50" fill="url(#msSkin)" stroke="#0d1830" stroke-width="2.5"/>
+        <path d="M56 116 C56 66 80 48 110 48 C140 48 164 66 164 116 L154 92 L146 104 L140 82 L132 100 L124 76 L116 100 L108 78 L100 102 L92 80 L84 104 L74 88 Z" fill="url(#oHair)" stroke="#0d1830" stroke-width="2"/>
+        <path d="M78 108 L83 132 L88 108 Z" fill="url(#oHair)"/>
+        <path d="M142 108 L137 132 L132 108 Z" fill="url(#oHair)"/>
+        <path d="M70 60 Q110 44 152 54" stroke="#9ff1ff" stroke-width="3.4" opacity=".3" fill="none" stroke-linecap="round"/>
+        <g>
+          <path d="M62 98 C62 44 158 44 158 98" stroke="#22d3ee" stroke-width="2.4" fill="none" opacity=".9"/>
+          <rect x="54" y="94" width="12" height="18" rx="5" fill="#0e0a1c" stroke="#22d3ee" stroke-width="2"/>
+          <rect x="154" y="94" width="12" height="18" rx="5" fill="#0e0a1c" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M64 112 q6 26 30 30" stroke="#22d3ee" stroke-width="2.4" fill="none"/>
+          <circle cx="96" cy="142" r="3" fill="#22d3ee"/>
+        </g>
+        <ellipse cx="72" cy="138" rx="9" ry="5" fill="#ff9eb5" opacity=".28"/>
+        <ellipse cx="148" cy="138" rx="9" ry="5" fill="#ff9eb5" opacity=".28"/>
+        <g class="ms-eyes">
+          <ellipse cx="87" cy="116" rx="12" ry="15" fill="#fff" stroke="#0c1f3d" stroke-width="2"/>
+          <circle cx="87.5" cy="118" r="8.6" fill="url(#oIris)"/>
+          <circle cx="87.5" cy="119" r="4" fill="#0c1f3d"/>
+          <circle cx="83.5" cy="112" r="3.4" fill="#fff"/>
+          <circle cx="92" cy="125" r="1.6" fill="#c8f8ff"/>
+          <ellipse cx="133" cy="116" rx="12" ry="15" fill="#fff" stroke="#0c1f3d" stroke-width="2"/>
+          <circle cx="132.5" cy="118" r="8.6" fill="url(#oIris)"/>
+          <circle cx="132.5" cy="119" r="4" fill="#0c1f3d"/>
+          <circle cx="128.5" cy="112" r="3.4" fill="#fff"/>
+          <circle cx="137" cy="125" r="1.6" fill="#c8f8ff"/>
+          <path d="M75 104 C80 97 97 96 100 102" stroke="#0c1f3d" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M120 102 C123 96 140 97 145 104" stroke="#0c1f3d" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M76 106 l16 -4" stroke="#0c1f3d" stroke-width="3" stroke-linecap="round"/>
+          <path d="M128 102 l16 4" stroke="#0c1f3d" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g class="ms-eyes-happy">
+          <path d="M74 114 q13 -14 27 0" stroke="#0c1f3d" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M119 114 q13 -14 27 0" stroke="#0c1f3d" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <path class="ms-mouth" d="M104 146 q7 4 14 -1" stroke="#8d5a74" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path class="ms-mouth-happy" d="M101 143 q9 11 18 0 q-9 4.4 -18 0 Z" fill="#7c3a52"/>
+        <rect x="101" y="152" width="18" height="10" fill="#ffd9c4"/>
+        <path d="M96 158 L110 172 L124 158 L127 178 L93 178 Z" fill="#f4f1ff"/>
+        <path d="M74 158 C58 168 54 192 54 248 L166 248 C166 192 162 168 146 158 C136 172 84 172 74 158 Z" fill="url(#oBlazer)" stroke="#0d1830" stroke-width="2"/>
+        <path d="M106 176 h8 l2.6 5 -6.6 4.5 -6.6 -4.5 Z" fill="#22d3ee"/>
+        <path d="M110 185.5 l5.5 4 -5.5 16 -5.5 -16 Z" fill="#0ea5e9"/>
+        <rect x="92" y="200" width="27" height="19" rx="4" fill="#f4f1ff" stroke="#9fd8e8"/>
+        <rect x="95" y="203" width="9" height="9" rx="2" fill="url(#oHair)"/>
+        <path d="M107 205 h8 M107 209 h8 M107 213 h5" stroke="#6c6390" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M70 164 C62 180 58 202 56 230 L68 234 C70 208 74 184 80 170 Z" fill="url(#oBlazer)"/>
+        <circle cx="62" cy="238" r="6.5" fill="url(#msSkin)"/>
+        <g>
+          <path d="M58 230 q3 -6 -1 -11 M70 230 q3 -6 -1 -11" stroke="#dbe3f0" stroke-width="2.2" fill="none" opacity=".8"/>
+          <path d="M50 242 h26 l-3 22 h-20 Z" fill="#f4f1ff" stroke="#cfd8ea"/>
+          <path d="M76 249 q8 4 0 11" stroke="#f4f1ff" stroke-width="2.6" fill="none"/>
+          <ellipse cx="63" cy="242" rx="13" ry="3" fill="#e8edf6"/>
+          <ellipse cx="63" cy="242" rx="8.5" ry="1.7" fill="#22d3ee" opacity=".55"/>
+        </g>
+        <path d="M60 248 L160 248 L164 276 L56 276 Z" fill="#0f1c33" stroke="#0d1830" stroke-width="1.5"/>
+        <rect x="86" y="274" width="12" height="44" rx="5" fill="#0b1626"/>
+        <rect x="122" y="274" width="12" height="44" rx="5" fill="#0b1626"/>
+        <path d="M80 316 q11 -2 20 0 l2.4 6 q-15 3 -25 0 Z" fill="#141f38"/>
+        <path d="M116 316 q11 -2 20 0 l2.4 6 q-15 3 -25 0 Z" fill="#141f38"/>
+        <g class="ms-arm-o">
+          <path d="M136 160 C150 146 156 124 158 102 L144 96 C140 116 134 136 126 150 Z" fill="url(#oBlazer)"/>
+          <circle cx="151" cy="100" r="7" fill="url(#msSkin)"/>
+          <g stroke="#22d3ee" stroke-width="2" stroke-linecap="round" opacity=".85">
+            <path d="M159 90 l5 -7"/><path d="M167 99 l8 -2"/><path d="M161 82 l2 -7"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <button id="msHide" title="Спрятать дуэт" aria-label="Спрятать дуэт">✕</button>
+  </div>
+  <button id="msShow" class="ms-show">✦ Дуэт</button>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ УТИЛИТЫ ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmtDate=ts=>new Date(ts).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+const CAT={programs:{n:"Программы",c:"cat-programs"},games:{n:"Игры",c:"cat-games"},other:{n:"Прочее",c:"cat-other"}};
+const AVA_COLORS=["#8b5cf6","#22d3ee","#e879f9","#34d399","#f59e0b","#f87171","#60a5fa"];
+
+function toast(msg){
+  const t=document.createElement("div");t.className="toast";t.textContent=msg;
+  $("#toasts").appendChild(t);
+  setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity .4s";setTimeout(()=>t.remove(),400)},2600);
+}
+/* markdown-lite: безопасный рендер после esc */
+function md(s){
+  s=esc(s||"");
+  const lines=s.split(/\r?\n/);let out=[],inUl=false;
+  const inline=t=>t
+    .replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g,"<em>$1</em>");
+  for(let ln of lines){
+    if(/^\s*[-•]\s+/.test(ln)){if(!inUl){out.push("<ul>");inUl=true}out.push("<li>"+inline(ln.replace(/^\s*[-•]\s+/,""))+"</li>");continue}
+    if(inUl){out.push("</ul>");inUl=false}
+    const h=ln.match(/^(#{1,3})\s+(.*)/);
+    if(h){out.push(`<h${h[1].length+2}>`+inline(h[2])+`</h${h[1].length+2}>`)}
+    else if(ln.trim()===""){out.push("")}
+    else out.push("<p>"+inline(ln)+"</p>");
+  }
+  if(inUl)out.push("</ul>");
+  return out.join("");
+}
+
+/* ============ ДАННЫЕ ============ */
+const KEY="purpleForge.v1";
+function seed(){
+  return [
+    {id:"demo-os",title:"Purple Star OS",cat:"programs",icon:"🖥️",color:"#8b5cf6",
+     tags:["система","os","экзотика"],version:"0.9.1",
+     short:"Концептуальная операционная система уровня ядра Purple Star — визионерский проект корпорации.",
+     full:"# Purple Star OS\n\nОперационная система уровня системы, разрабатываемая **Purple Star Corp**.\n\n## Особенности\n- Собственное ядро и менеджер окон\n- Встроенный центр управления «Консоль директора»\n- Документы о правах собственности компании встроены в систему\n\n> Пример-запись: отредактируйте или удалите этот проект в админ-панели.",
+     dl:"",shot:"",created:Date.now()-86400e3*30,seeded:true},
+    {id:"demo-mask",title:"Маска",cat:"games",icon:"🎭",color:"#e879f9",
+     tags:["хоррор","фнаф-пародия","выживание"],version:"1.4.2",
+     short:"Хоррор-игра в жанре пародии на FNAF с переосмысленным сюжетом, аниматрониками и камерами наблюдения.",
+     full:"# Маска\n\nСовременный хоррор в жанре пародии на FNAF.\n\n## Что внутри\n- Камеры наблюдения и двери\n- Аниматроники с детально проработанным дизайном\n- Офлайн-режим: открывается двойным кликом\n\n> Пример-запись: замените описанием вашей актуальной сборки.",
+     dl:"",shot:"",created:Date.now()-86400e3*12,seeded:true},
+    {id:"demo-novel",title:"Пока горит свет",cat:"games",icon:"🕯️",color:"#22d3ee",
+     tags:["новелла","визуальная","сюжет"],version:"Глава 1 · демо",
+     short:"Визуальная новелла о Максиме и Вере: первая глава в демо-версии, всего запланировано девять глав.",
+     full:"# Пока горит свет\n\nВизуальная новелла. История Максима и Веры.\n\n## Статус\n- Демо главы 1 — готово\n- Главы 2–9 — в плане\n\n> Пример-запись для витрины проекта.",
+     dl:"",shot:"",created:Date.now()-86400e3*3,seeded:true}
+  ];
+}
+let state=load();
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY));
+    if(d&&Array.isArray(d.projects))return d;
+  }catch(e){}
+  return {projects:seed(),likes:{},views:{},comments:{},profile:{name:"Purple Star Corp",bio:"Корпорация по разработке программ и игр. «К свету — через звёзды.»"},admin:null,theme:"dark"};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast("Не удалось сохранить данные")}}
+
+/* ============ ТЕМА ============ */
+function applyTheme(){document.documentElement.dataset.theme=state.theme==="light"?"light":"dark"}
+applyTheme();
+$("#themeBtn").onclick=()=>{state.theme=state.theme==="light"?"dark":"light";applyTheme();save();drawStars(true)};
+
+/* ============ ЗВЁЗДЫ ============ */
+const cv=$("#stars");let cx=null;try{cx=cv.getContext("2d")}catch(e){cx=null}
+let stars=[];
+function drawStars(rebuild){
+  if(!cx)return;
+  cv.width=innerWidth;cv.height=innerHeight;
+  if(rebuild||!stars.length){
+    stars=Array.from({length:Math.min(160,Math.round(innerWidth*innerHeight/12000))},()=>({
+      x:Math.random()*cv.width,y:Math.random()*cv.height,
+      r:Math.random()*1.6+.4,p:Math.random()*Math.PI*2,s:Math.random()*.6+.2
+    }));
+  }
+}
+function tick(){
+  if(!cx)return;
+  const light=state.theme==="light";
+  cx.clearRect(0,0,cv.width,cv.height);
+  for(const st of stars){
+    st.p+=.02*st.s;st.x-=st.s*.15;if(st.x<0)st.x=cv.width;
+    const a=(Math.sin(st.p)+1)/2*(light?.18:.55)+.06;
+    cx.beginPath();cx.arc(st.x,st.y,st.r,0,7);
+    cx.fillStyle=light?`rgba(120,80,220,${a})`:`rgba(230,220,255,${a})`;
+    cx.fill();
+  }
+  requestAnimationFrame(tick);
+}
+addEventListener("resize",()=>drawStars(true));
+drawStars(true);tick();
+/* подсветка карточек под курсором */
+document.addEventListener("mousemove",e=>{
+  const c=e.target.closest(".card");if(!c)return;
+  const r=c.getBoundingClientRect();
+  c.style.setProperty("--mx",(e.clientX-r.left)+"px");
+});
+
+/* ============ РОУТИНГ ============ */
+function parseHash(){
+  const h=location.hash.slice(1)||"/";
+  const [path,query]=h.split("?");
+  const params=new URLSearchParams(query||"");
+  return {path:path||"/",params};
+}
+let route="";
+function nav(){
+  const {path,params}=parseHash();
+  route=path;
+  document.querySelectorAll("nav a").forEach(a=>{
+    a.classList.toggle("on",a.dataset.nav===path||(path==="/"&&a.dataset.nav==="/")||(path.startsWith("/catalog")&&a.dataset.nav==="/catalog"));
+  });
+  window.scrollTo({top:0});
+  const app=$("#app");
+  if(path==="/"||path==="")app.innerHTML=viewHome();
+  else if(path==="/catalog")app.innerHTML=viewCatalog(params);
+  else if(path==="/project")app.innerHTML=viewProject(params.get("id"));
+  else if(path==="/new")openModal(null);
+  else if(path==="/profile")app.innerHTML=viewProfile();
+  else if(path==="/admin")app.innerHTML=viewAdmin();
+  else app.innerHTML=empty404();
+}
+addEventListener("hashchange",nav);
+
+$("#searchForm").onsubmit=e=>{
+  e.preventDefault();
+  location.hash="#/catalog?q="+encodeURIComponent($("#q").value.trim());
+};
+
+/* ============ ВИДЫ ============ */
+function likeCount(p){return state.likes[p.id]||0}
+function viewsOf(p){return state.views[p.id]||0}
+function totalStats(){
+  let v=0,l=0;for(const p of state.projects){v+=viewsOf(p);l+=likeCount(p)}
+  return {n:state.projects.length,v,l};
+}
+function projCard(p){
+  const c=CAT[p.cat]||CAT.other;
+  return `<article class="card">
+    <div class="top">
+      <div class="pico">${esc(p.icon||p.title[0]||"✦")}</div>
+      <div style="min-width:0">
+        <h3><a href="#/project?id=${p.id}">${esc(p.title)}</a></h3>
+        <div class="meta"><span class="cat-badge ${c.c}">${c.n}</span>${p.version?` · v${esc(p.version)}`:""}</div>
+      </div>
+    </div>
+    <p class="desc">${esc(p.short)}</p>
+    ${p.tags.length?`<div class="tags">${p.tags.slice(0,4).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`:""}
+    <div class="foot">
+      <span class="mv" title="Просмотры">👁 ${viewsOf(p)}</span>
+      <span class="mv" title="Лайки">★ ${likeCount(p)}</span>
+      <span style="margin-left:auto">${fmtDate(p.created)}</span>
+    </div>
+  </article>`;
+}
+function viewHome(){
+  const s=totalStats();
+  const featured=[...state.projects].sort((a,b)=>likeCount(b)-likeCount(a)||viewsOf(b)-viewsOf(a)).slice(0,3);
+  const fresh=[...state.projects].sort((a,b)=>b.created-a.created).slice(0,6);
+  const catRow=(cat,label,icon)=>`
+    <a class="card" href="#/catalog?cat=${cat}" style="text-decoration:none;color:inherit">
+      <div class="top"><div class="pico">${icon}</div><div><h3>${label}</h3>
+      <div class="meta">${state.projects.filter(p=>p.cat===cat).length} проектов</div></div></div>
+    </a>`;
+  return `
+  <section class="hero">
+    <h1>Все проекты <span class="g">Purple Star</span><br>в одном месте</h1>
+    <p class="lead">Личный хаб программ и игр: публикуйте проекты по разделам, делитесь ссылками на скачивание и следите за статистикой — как на кодинговом хостинге, только ваш.</p>
+    <div class="btns">
+      <a class="btn btn-grad" href="#/catalog?cat=all">Открыть каталог</a>
+      <a class="btn btn-ghost" href="#/new">+ Опубликовать проект</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${s.n}</b><span>проектов</span></div>
+      <div class="stat"><b>${s.v}</b><span>просмотров</span></div>
+      <div class="stat"><b>${s.l}</b><span>лайков</span></div>
+      <div class="stat"><b>${Object.keys(state.comments).reduce((a,k)=>a+(state.comments[k]||[]).length,0)}</b><span>комментариев</span></div>
+    </div>
+  </section>
+  <section><div class="shead"><h2>Разделы</h2></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+      ${catRow("programs","Программы","💻")}
+      ${catRow("games","Игры","🎮")}
+      ${catRow("other","Прочее","✨")}
+    </div>
+  </section>
+  <section><div class="shead"><h2>Лидеры месяца</h2><a href="#/catalog?sort=top">Весь рейтинг →</a></div>
+    ${featured.length?`<div class="grid">${featured.map(projCard).join("")}</div>`:`<div class="empty"><div class="big">🚀</div>Пока пусто — опубликуйте первый проект</div>`}
+  </section>
+  <section><div class="shead"><h2>Свежие релизы</h2><a href="#/catalog?sort=new">Смотреть все →</a></div>
+    ${fresh.length?`<div class="grid">${fresh.map(projCard).join("")}</div>`:`<div class="empty"><div class="big">✦</div>Добавьте проект — он появится здесь</div>`}
+  </section>`;
+}
+function viewCatalog(params){
+  const q=(params.get("q")||"").toLowerCase(),cat=params.get("cat")||"all",sort=params.get("sort")||"top";
+  let list=state.projects.filter(p=>{
+    if(cat!=="all"&&p.cat!==cat)return false;
+    if(q&&!(p.title.toLowerCase().includes(q)||p.short.toLowerCase().includes(q)||p.tags.some(t=>t.toLowerCase().includes(q))))return false;
+    return true;
+  });
+  if(sort==="new")list.sort((a,b)=>b.created-a.created);
+  else if(sort==="az")list.sort((a,b)=>a.title.localeCompare(b.title,"ru"));
+  else list.sort((a,b)=>likeCount(b)-likeCount(a)||viewsOf(b)-viewsOf(a));
+  const pill=(c,label,icon)=>`<a class="pill ${cat===c?"on":""}" href="#/catalog?cat=${c}" style="text-decoration:none">${icon?icon+" ":""}${label}</a>`;
+  return `
+  <section>
+    <div class="shead"><h2>Каталог проектов</h2></div>
+    <div class="filters">
+      <div class="pills">
+        ${pill("all","Все","✦")}${pill("programs","Программы","💻")}${pill("games","Игры","🎮")}${pill("other","Прочее","✨")}
+      </div>
+      <div class="rowline">
+        <form class="searchbox" style="max-width:320px;flex:1;min-width:220px" onsubmit="event.preventDefault();location.hash='#/catalog?cat=${cat}&sort=${sort}&q='+encodeURIComponent(document.getElementById('cq').value.trim())">
+          <input id="cq" type="text" value="${esc(params.get("q")||"")}" placeholder="Название, тег, описание…">
+        </form>
+        <select onchange="location.hash='#/catalog?cat=${cat}&q=${encodeURIComponent(q)}&sort='+this.value">
+          <option value="top" ${sort==="top"?"selected":""}>Сначала популярные</option>
+          <option value="new" ${sort==="new"?"selected":""}>Сначала новые</option>
+          <option value="az" ${sort==="az"?"selected":""}>По алфавиту</option>
+        </select>
+      </div>
+    </div>
+    ${list.length?`<div class="grid">${list.map(projCard).join("")}</div>`
+      :`<div class="empty"><div class="big">🛰️</div>Ничего не найдено.<br>Попробуйте другой запрос или <a href="#/new">добавьте проект</a></div>`}
+  </section>`;
+}
+function viewProject(id){
+  const p=state.projects.find(x=>x.id===id);
+  if(!p)return empty404();
+  if(window._lastView!==id){state.views[p.id]=(state.views[p.id]||0)+1;window._lastView=id;save()}
+  const c=CAT[p.cat]||CAT.other;
+  const liked=!!(state.likes._me&&state.likes._me[p.id]);
+  const cs=state.comments[p.id]||[];
+  return `
+  <section>
+    <a class="back" href="#/catalog?cat=${p.cat}">← Назад в каталог</a>
+    <div class="phead">
+      <div class="pico">${esc(p.icon||p.title[0]||"✦")}</div>
+      <div>
+        <h1>${esc(p.title)}</h1>
+        <div class="meta">
+          <span class="cat-badge ${c.c}">${c.n}</span>
+          ${p.version?`<span class="badge">v${esc(p.version)}</span>`:""}
+          <span>👁 ${viewsOf(p)} просмотров</span>
+          <span>★ ${likeCount(p)} лайков</span>
+          <span>опубликовано ${fmtDate(p.created)}</span>
+        </div>
+      </div>
+      <div class="pactions">
+        <button class="btn ${liked?"btn-grad":"btn-ghost"}" onclick="toggleLike('${p.id}')">★ ${liked?"В избранном":"В избранное"}</button>
+        ${p.dl?`<a class="btn btn-grad" href="${esc(p.dl)}" target="_blank" rel="noopener">⬇ Скачать</a>`:""}
+        ${isAdmin()||p.seeded===false?`<a class="btn btn-ghost" href="#/edit?id=${p.id}" style="text-decoration:none">✎ Редактировать</a>`:""}
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:2fr 1fr;align-items:start">
+      <div>
+        ${p.shot?`<img class="shot" src="${esc(p.shot)}" alt="Скриншот проекта ${esc(p.title)}" style="margin-bottom:18px" onerror="this.style.display='none'">`:""}
+        <div class="panel"><h2>Об проекте</h2><div class="prose">${md(p.full||p.short)}</div></div>
+        <div class="panel"><h2>Обсуждение · ${cs.length}</h2>
+          ${cs.length?cs.map((cm,i)=>`<div class="cmt">
+            <div class="ava" style="background:${AVA_COLORS[(cm.name||"?").length%AVA_COLORS.length]}">${esc((cm.name||"?")[0].toUpperCase())}</div>
+            <div style="min-width:0;flex:1"><div class="who">${esc(cm.name)}<span class="when">${fmtDate(cm.ts)}</span></div>
+            <div class="body">${esc(cm.text)}</div></div>
+            <button class="icobtn" style="width:30px;height:30px" title="Удалить комментарий" onclick="delComment('${p.id}',${i})" aria-label="Удалить комментарий">✕</button>
+          </div>`).join(""):`<p style="color:var(--muted)">Комментариев пока нет — будьте первым.</p>`}
+          <form class="cform" onsubmit="addComment(event,'${p.id}')">
+            <input id="cname" type="text" placeholder="Ваше имя" value="${esc(state.profile.name||"")}" required style="max-width:160px">
+            <input id="ctext" type="text" placeholder="Написать комментарий…" required>
+            <button class="btn btn-grad btn-sm">Отправить</button>
+          </form>
+        </div>
+      </div>
+      <div>
+        <div class="panel"><h2>Информация</h2>
+          <table class="chlog">
+            <tr><th>Категория</th><td>${c.n}</td></tr>
+            <tr><th>Версия</th><td>${esc(p.version||"—")}</td></tr>
+            <tr><th>Опубликовано</th><td>${fmtDate(p.created)}</td></tr>
+            <tr><th>Просмотры</th><td>${viewsOf(p)}</td></tr>
+            <tr><th>Лайки</th><td>${likeCount(p)}</td></tr>
+          </table>
+        </div>
+        ${p.tags.length?`<div class="panel"><h2>Теги</h2><div class="tags">${p.tags.map(t=>`<a class="tag" href="#/catalog?q=${encodeURIComponent(t)}" style="text-decoration:none">${esc(t)}</a>`).join("")}</div></div>`:""}
+        ${p.dl?`<div class="panel"><h2>Загрузка</h2><p style="color:var(--muted);font-size:14px">Файл размещён вне этого сайта.</p><a class="btn btn-grad" style="width:100%;justify-content:center" href="${esc(p.dl)}" target="_blank" rel="noopener">⬇ Скачать ${esc(p.version?"v"+p.version:"")}</a></div>`:""}
+      </div>
+    </div>
+  </section>`;
+}
+function viewProfile(){
+  const my=state.projects;
+  const s=totalStats();
+  return `
+  <section>
+    <div class="pfhead">
+      <div class="ava-lg">${esc((state.profile.name||"P")[0].toUpperCase())}</div>
+      <div style="flex:1;min-width:220px">
+        <h1>${esc(state.profile.name||"Без имени")}</h1>
+        <p class="muted">${esc(state.profile.bio||"")}</p>
+        <p class="muted" style="font-size:13px">Проектов: ${my.length} · Просмотров: ${s.v} · Лайков: ${s.l}</p>
+      </div>
+      <button class="btn btn-ghost" onclick="openProfileEdit()">✎ Редактировать профиль</button>
+    </div>
+    <div class="shead"><h2>Публикации</h2><a href="#/new">+ Новый проект</a></div>
+    ${my.length?`<div class="grid">${[...my].sort((a,b)=>b.created-a.created).map(projCard).join("")}</div>`
+      :`<div class="empty"><div class="big">📦</div>Пока нет публикаций</div>`}
+  </section>`;
+}
+function viewAdmin(){
+  if(!state.admin){
+    return `<section><div class="panel" style="max-width:460px;margin:40px auto;text-align:center">
+      <h2>Первый вход администратора</h2>
+      <p style="color:var(--muted);margin-bottom:16px">Придумайте пароль администратора — он сохранится только в вашем браузере.</p>
+      <form onsubmit="setAdmin(event)">
+        <div class="frow"><input id="apw" type="password" placeholder="Пароль (мин. 4 символа)" required minlength="4" style="width:100%"></div>
+        <button class="btn btn-grad" style="width:100%;justify-content:center">Установить пароль</button>
+      </form>
+    </div></section>`;
+  }
+  if(!isAdmin()){
+    return `<section><div class="panel" style="max-width:460px;margin:40px auto;text-align:center">
+      <h2>Вход администратора</h2>
+      <form onsubmit="loginAdmin(event)" style="margin-top:14px">
+        <div class="frow"><input id="apw" type="password" placeholder="Пароль" required style="width:100%"></div>
+        <button class="btn btn-grad" style="width:100%;justify-content:center">Войти</button>
+      </form>
+    </div></section>`;
+  }
+  const rows=[...state.projects].sort((a,b)=>b.created-a.created).map(p=>`
+    <tr><td><a href="#/project?id=${p.id}">${esc(p.icon||"")} ${esc(p.title)}</a></td>
+    <td>${(CAT[p.cat]||CAT.other).n}</td><td>${esc(p.version||"—")}</td>
+    <td><div class="row-actions">
+      <button class="btn btn-ghost btn-sm" onclick="editById('${p.id}')">✎ Изменить</button>
+      <button class="btn btn-danger btn-sm" onclick="delProj('${p.id}')">Удалить</button>
+    </div></td></tr>`).join("");
+  return `
+  <section>
+    <div class="shead"><h2>Админ-панель</h2><button class="btn btn-ghost btn-sm" onclick="logoutAdmin()">Выйти</button></div>
+    <div class="panel">
+      <h2>Управление проектами · ${state.projects.length}</h2>
+      ${state.projects.length?`<div style="overflow:auto"><table class="admin"><tr><th>Проект</th><th>Категория</th><th>Версия</th><th>Действия</th></tr>${rows}</table></div>`:`<p style="color:var(--muted)">Проектов нет.</p>`}
+    </div>
+    <div class="panel">
+      <h2>Резервные копии</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:14px">Данные живут в вашем браузере. Регулярно выгружайте резервную копию — особенно перед очисткой кэша.</p>
+      <div class="rowline">
+        <button class="btn btn-ghost" onclick="exportData()">⬇ Экспорт в JSON</button>
+        <label class="btn btn-ghost" style="cursor:pointer">⬆ Импорт из JSON<input type="file" accept=".json" id="impFile" style="display:none" onchange="importData(event)"></label>
+        <button class="btn btn-danger" onclick="resetSeeds()">Вернуть демо-проекты</button>
+      </div>
+    </div>
+  </section>`;
+}
+function empty404(){
+  return `<section><div class="empty" style="margin:60px 0"><div class="big">🛸</div><h2>Страница не найдена</h2><p><a href="#/">На главную</a></p></div></section>`;
+}
+
+/* ============ ДЕЙСТВИЯ (глобальные хендлеры) ============ */
+window.toggleLike=id=>{
+  state.likes._me=state.likes._me||{};
+  if(state.likes._me[id]){delete state.likes._me[id];state.likes[id]=(state.likes[id]||0)-1;toast("Лайк убран")}
+  else{state.likes._me[id]=1;state.likes[id]=(state.likes[id]||0)+1;toast("Добавлено в избранное ★")}
+  save();if(route.startsWith("/project"))nav();
+};
+window.addComment=(e,id)=>{
+  e.preventDefault();
+  const name=$("#cname").value.trim(),text=$("#ctext").value.trim();
+  if(!name||!text)return;
+  (state.comments[id]=state.comments[id]||[]).unshift({name,text,ts:Date.now()});
+  save();nav();toast("Комментарий добавлен");
+};
+window.delComment=(pid,i)=>{state.comments[pid].splice(i,1);save();nav()};
+window.setAdmin=e=>{
+  e.preventDefault();
+  state.admin=btoa(unescape(encodeURIComponent($("#apw").value)));save();
+  toast("Пароль администратора установлен");nav();
+};
+window.loginAdmin=e=>{
+  e.preventDefault();
+  if(btoa(unescape(encodeURIComponent($("#apw").value)))===state.admin){sessionStorage.setItem("pfAdmin","1");toast("Добро пожаловать, администратор");nav()}
+  else toast("Неверный пароль");
+};
+window.logoutAdmin=()=>{sessionStorage.removeItem("pfAdmin");nav()};
+window.isAdmin=()=>!!state.admin&&sessionStorage.getItem("pfAdmin")==="1";
+window.delProj=id=>{
+  const p=state.projects.find(x=>x.id===id);if(!p)return;
+  if(!confirm(`Удалить проект «${p.title}»? Действие необратимо.`))return;
+  state.projects=state.projects.filter(x=>x.id!==id);save();nav();toast("Проект удалён");
+};
+window.editById=id=>{const p=state.projects.find(x=>x.id===id);if(p)openModal(p)};
+window.openProfileEdit=()=>{
+  const n=prompt("Имя профиля:",state.profile.name||"");if(n===null)return;
+  const b=prompt("О себе:",state.profile.bio||"");if(b===null)return;
+  state.profile={name:n.trim()||state.profile.name,bio:b};save();nav();toast("Профиль обновлён");
+};
+window.exportData=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="purple-forge-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();
+  URL.revokeObjectURL(a.href);toast("Резервная копия сохранена");
+};
+window.importData=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!d||!Array.isArray(d.projects))throw 0;
+      state=d;save();toast("Данные импортированы");nav();
+    }catch(err){toast("Файл не похож на резервную копию")}
+  };
+  r.readAsText(f);
+};
+window.resetSeeds=()=>{
+  if(!confirm("Добавить три демо-проекта снова? Существующие не удалятся."))return;
+  const have=new Set(state.projects.map(p=>p.id));
+  let added=0;
+  for(const s of seed())if(!have.has(s.id)){state.projects.push(s);added++}
+  save();toast(added?`Добавлено демо-проектов: ${added}`:"Демо-проекты уже есть");nav();
+};
+
+/* ============ МОДАЛКА ПРОЕКТА ============ */
+let editingId=null;
+function openModal(p){
+  editingId=p?p.id:null;
+  $("#mTitle").textContent=p?"Редактирование проекта":"Новый проект";
+  $("#fTitle").value=p?p.title:"";
+  $("#fCat").value=p?p.cat:"programs";
+  $("#fIcon").value=p?(p.icon||""):"";
+  $("#fTags").value=p?p.tags.join(", "):"";
+  $("#fShort").value=p?p.short:"";
+  $("#fFull").value=p?(p.full||""):"";
+  $("#fVersion").value=p?(p.version||""):"";
+  $("#fDl").value=p?(p.dl||""):"";
+  $("#fShot").value=p?(p.shot||""):"";
+  $("#modalBack").classList.add("open");
+  setTimeout(()=>$("#fTitle").focus(),50);
+}
+$("#mCancel").onclick=()=>{$("#modalBack").classList.remove("open");if(location.hash==="#/new"||location.hash==="#/edit")history.back()};
+$("#modalBack").onclick=e=>{if(e.target===e.currentTarget){$("#modalBack").classList.remove("open");if(location.hash==="#/new")history.back()}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#modalBack").classList.contains("open")){$("#modalBack").classList.remove("open");if(location.hash==="#/new")history.back()}});
+$("#mSave").onclick=()=>{
+  const title=$("#fTitle").value.trim(),short=$("#fShort").value.trim();
+  if(!title){toast("Укажите название проекта");$("#fTitle").focus();return}
+  if(!short){toast("Добавьте краткое описание");$("#fShort").focus();return}
+  const tags=$("#fTags").value.split(",").map(t=>t.trim()).filter(Boolean).slice(0,8);
+  const data={
+    title,cat:$("#fCat").value,icon:$("#fIcon").value.trim()||title[0].toUpperCase(),
+    tags,short,full:$("#fFull").value,version:$("#fVersion").value.trim(),
+    dl:$("#fDl").value.trim(),shot:$("#fShot").value.trim()
+  };
+  if(editingId){
+    const p=state.projects.find(x=>x.id===editingId);
+    if(p)Object.assign(p,data);
+    toast("Проект обновлён");
+    if(window.astraSay)window.astraSay("Обновление «"+title+"» зафиксировано ✦ Отмечаю в журнале релизов");
+  }else{
+    state.projects.unshift({...data,id:uid(),created:Date.now(),seeded:false});
+    toast("Проект опубликован ✦");
+    if(window.astraSay)window.astraSay("«"+title+"» опубликован! Вношу в каталог и ставлю звёздочку ✦");
+  }
+  save();$("#modalBack").classList.remove("open");
+  if(location.hash==="#/new"||location.hash.startsWith("#/edit"))history.back();else nav();
+};
+
+/* ============ МАСКОТ АСТРА ============ */
+function initMascot(){
+  try{
+  const m=$("#mascot");if(!m)return;
+  if(state.mascotHidden)m.classList.add("hidden");
+  const b=$("#msBubble"),art=$("#msArt");
+  const chA=$("#msCharA"),chO=$("#msCharO");
+  const armA=m.querySelector(".ms-arm"),armO=m.querySelector(".ms-arm-o");
+  const DIALOG=[
+    ["a","Орион, подтяни свой билд — он опять отстаёт от моего"],
+    ["o","Мой билд просто наслаждается жизнью. Не у всех релизы в три ночи"],
+    ["a","В три ночи рождаются шедевры. Спроси у генерального"],
+    ["o","Генеральный в три ночи спит. Как нормальный человек"],
+    ["a","Кофе — топливо гениев"],
+    ["o","Кофе — топливо. Гений — опционально"],
+    ["a","Мой рекорд в Star Dodger — 999"],
+    ["o","В отчёте указано 999 очков и один сломанный джойстик"],
+    ["a","Красные тесты — это цвет страсти"],
+    ["o","Это цвет багрепорта. У тебя их девять"],
+    ["a","Тёмная тема — для трусов"],
+    ["o","Тёмная тема — для тех, кто бережёт глаза. И нервы шефа"],
+    ["a","Я старше на четыре минуты"],
+    ["o","И на четыре бага"],
+    ["a","Без меня каталог развалится"],
+    ["o","Без меня он просто скучнее. А это тоже важно"]
+  ];
+  const SA=[
+    "Я Астра — личная ассистентка генерального директора. Максим Борисов — в курсе всех дел ✦",
+    "Совещание перенесено. Генеральный просил передать: релиз — превыше всего",
+    "Пока вы читаете это, я уже трижды проверила бэклог",
+    "Nebula 1.1 в работе: центр уведомлений и ещё пара сюрпризов",
+    "Дедлайн? Вы имели в виду «ориентировочную дату полёта к звёздам»?",
+    "Если найдёте баг — скажите мне. Запишу в журнал. Красной ручкой",
+    "К свету — через звёзды ✦",
+    "Готова к новой задаче. Только скажите, куда наводить телескоп ✦"
+  ];
+  const SO=[
+    "Я Орион — QA-инженер и совесть корпорации. Тесты — это мои стихи",
+    "Код без ревью — это письмо без конверта",
+    "Стакан чая, шесть зелёных тестов — рабочий день удался",
+    "Астра рисует облака, я ловлю баги. Корпорация в равновесии",
+    "Деплой в пятницу? Обсудим после чая. И после понедельника",
+    "Логи не врут. Люди — иногда. Особенно на демонстрациях",
+    "Найду баг за три секунды. Дольше занимает вежливость",
+    "Тёмная тема бережёт глаза. И репутацию",
+    "Хорошая архитектура — как хороший чай: не сразу понятна, но зато навсегда",
+    "Шеф сказал «сделай красиво». Я сделал скриншот до — так красивее"
+  ];
+  const REACT=[
+    "Отлично. Теперь моим тестам есть что проверять",
+    "Я бы сделал ревью. Строго, но с любовью",
+    "Записал в журнал. Синней ручкой — красная у Астры"
+  ];
+  const ART_T=["Вечерний Марс","Звёздная ночь","Портрет кота-астронавта","Кольцо планеты X-9","Аномалия в секторе 7","Тишина между коммитами","Nebula, набросок №42","Полёт в созвездие Лира","Сад астероидов","Чай с cometм"];
+  let di=-1,last="",sayT=null,artT=null;
+  function say(who,t){
+    b.innerHTML='<span class="who-'+who+'">'+(who==="a"?"✦ Астра:":"✧ Орион:")+"</span> "+t;
+    b.classList.add("show");
+    clearTimeout(sayT);sayT=setTimeout(()=>b.classList.remove("show"),4800);
+    const ch=who==="a"?chA:chO,arm=who==="a"?armA:armO;
+    if(ch){ch.classList.add("happy");setTimeout(()=>ch.classList.remove("happy"),2600)}
+    if(arm){try{arm.getBBox()}catch(e){}arm.classList.remove("wave");arm.classList.add("wave");setTimeout(()=>arm.classList.remove("wave"),2400)}
+  }
+  function makeArt(){
+    const R=a=>a[Math.floor(Math.random()*a.length)];
+    const [top,bot]=R([["#0b1030","#3b1f6e"],["#101c3a","#4c1d95"],["#1a0f33","#8b5cf6"],["#02283a","#0e7490"],["#2a0f3d","#d946ef"]]);
+    const pc=R(["#f4a261","#e76f51","#9ff1ff","#ffd166","#a78bfa","#22d3ee"]);
+    const px=(38+Math.random()*84).toFixed(0),py=(24+Math.random()*26).toFixed(0),pr=(11+Math.random()*11).toFixed(0);
+    let stars="";
+    for(let i=0;i<26;i++)stars+='<circle cx="'+(Math.random()*160).toFixed(1)+'" cy="'+(Math.random()*60).toFixed(1)+'" r="'+(Math.random()*1.4+.4).toFixed(1)+'" fill="#fff" opacity="'+(Math.random()*.8+.2).toFixed(2)+'"/>';
+    let mtn="M0 100 L";
+    [20,40,60,80,100,120,140,160].forEach((x,i)=>{mtn+=x+" "+(88+Math.round(Math.random()*10)*(i%2?1:-1))+(i<7?" L":" Z")});
+    const ring=Math.random()<.55?'<ellipse cx="'+px+'" cy="'+py+'" rx="'+(pr*1.8).toFixed(0)+'" ry="4.5" fill="none" stroke="'+pc+'" stroke-width="2" opacity=".75" transform="rotate(-14 '+px+' '+py+')"/>':"";
+    const rocket=Math.random()<.4?'<g transform="translate('+(Math.random()*120+15).toFixed(0)+','+(Math.random()*40+10).toFixed(0)+') rotate(18)"><path d="M0 0 l4 11 h-8 Z" fill="#e2e8f0"/><circle cx="0" cy="4" r="1.6" fill="#0ea5e9"/><path d="M0 11 l2.4 5 h-4.8 Z" fill="#f59e0b"/></g>':"";
+    return '<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+top+'"/><stop offset="1" stop-color="'+bot+'"/></linearGradient></defs><rect width="160" height="110" fill="url(#ag)"/>'+stars+'<circle cx="'+px+'" cy="'+py+'" r="'+pr+'" fill="'+pc+'" opacity=".92"/>'+ring+'<path d="'+mtn+'" fill="rgba(0,0,0,.55)"/>'+rocket+'</svg>';
+  }
+  function create(who){
+    const R=a=>a[Math.floor(Math.random()*a.length)];
+    const title=R(ART_T);
+    art.innerHTML=makeArt()+'<div class="ms-art-cap"><b>'+(who==="a"?"✦ Астра создала":"✧ Орион создал")+"</b>: «"+title+"»</div>";
+    art.classList.add("show");
+    clearTimeout(artT);artT=setTimeout(()=>art.classList.remove("show"),6000);
+    say(who,(who==="a"?"Смотрите, что я создала: ":"Взгляните на моё творение: ")+"«"+title+"» ✦");
+  }
+  const pick=arr=>{let t=arr[Math.floor(Math.random()*arr.length)];if(t===last)t=arr[Math.floor(Math.random()*arr.length)];last=t;return t};
+  const roll=()=>{
+    const r=Math.random();
+    if(r<.5){di=(di+1)%DIALOG.length;say(DIALOG[di][0],DIALOG[di][1])}
+    else if(r<.8){const w=Math.random()<.5?"a":"o";say(w,pick(w==="a"?SA:SO))}
+    else create(Math.random()<.5?"a":"o");
+  };
+  window.astraSay=t=>{say("a",t);setTimeout(()=>say("o",pick(REACT)),2400)};
+  const h=new Date().getHours();
+  const n=state.projects.length;
+  const base=h<5?"Ночь — лучшее время для деплоя ✦":h<12?"Доброе утро. Статус систем: все зелёные ✦":h<18?"Добрый день. Каталог ждёт внимания ✦":"Добрый вечер. Идеальное время для релиза ✦";
+  const greet=base+(n?" В каталоге уже "+n+" проектов.":" Начнём с первого проекта?");
+  setTimeout(()=>{if(!state.mascotHidden){say("a",greet);setTimeout(()=>{if(!state.mascotHidden)say("o","И вопрос поважнее: кто из нас главный? Риторический. Я.")},3400)}},1200);
+  chA.onclick=roll;chO.onclick=roll;
+  $("#msHide").onclick=e=>{
+    e.stopPropagation();
+    m.classList.add("hidden");state.mascotHidden=true;save();
+    toast("Дуэт спрятан — вернуть можно кнопкой «✦ Дуэт»");
+  };
+  $("#msShow").onclick=()=>{
+    m.classList.remove("hidden");state.mascotHidden=false;save();
+    say("a","Мы вернулись. Оба ✦");setTimeout(()=>say("o","К сожалению для меня, оба"),2200);
+  };
+  }catch(e){console.warn("mascot init:",e)}
+}
+
+/* ============ СТАРТ ============ */
+nav();
+initMascot();
+</script>
+</body>
+</html>
